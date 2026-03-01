@@ -1,0 +1,18 @@
+# Node
+*.log
+*.log.*
+node_modules
+
+# Build
+out/
+dist/
+code.js
+
+# Release
+frame-filler.zip
+
+# System
+.DS_Store
+
+# Claude
+.claude/

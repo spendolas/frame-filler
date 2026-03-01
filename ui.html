@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 16px;
+      color: #242424;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      gap: 12px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      height: 32px;
+      border: none;
+      border-radius: 4px;
+      padding: 0 8px;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: #242424;
+      background: rgba(36, 36, 36, 0.2);
+      outline: none;
+    }
+
+    input[type="text"]::placeholder {
+      color: #242424;
+      opacity: 0.5;
+    }
+
+    .checkbox-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      display: none;
+    }
+
+    .checkmark {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #242424;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .checkbox-label input[type="checkbox"]:checked + .checkmark {
+      background: rgba(36, 36, 36, 0.2);
+      border-color: transparent;
+    }
+
+    .checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: #242424;
+      border-radius: 1px;
+    }
+
+    .checkbox-label.disabled {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    button {
+      width: 100%;
+      height: 32px;
+      background: #242424;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #242424;
+        color: #afafaf;
+      }
+
+      input[type="text"] {
+        background: #383838;
+        color: #afafaf;
+      }
+
+      input[type="text"]::placeholder {
+        color: #afafaf;
+        opacity: 0.5;
+      }
+
+      .checkmark {
+        border-color: #808080;
+      }
+
+      .checkbox-label input[type="checkbox"]:checked + .checkmark {
+        background: #383838;
+        border-color: transparent;
+      }
+
+      .checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+        background: #afafaf;
+      }
+
+      button {
+        background: #3c8ae8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <input id="appendText" type="text" placeholder="Append at the end">
+
+  <div class="checkbox-row">
+    <label class="checkbox-label" id="breakLabel">
+      <input type="checkbox" id="breakFrame">
+      <span class="checkmark"></span>
+      Break original frame
+    </label>
+    <label class="checkbox-label disabled" id="groupLabel">
+      <input type="checkbox" id="group">
+      <span class="checkmark"></span>
+      Group
+    </label>
+  </div>
+
+  <button id="fill">Fill frame</button>
+
+  <script>
+    const breakCheckbox = document.getElementById('breakFrame');
+    const groupCheckbox = document.getElementById('group');
+    const groupLabel = document.getElementById('groupLabel');
+
+    breakCheckbox.addEventListener('change', () => {
+      if (breakCheckbox.checked) {
+        groupLabel.classList.remove('disabled');
+      } else {
+        groupCheckbox.checked = false;
+        groupLabel.classList.add('disabled');
+      }
+    });
+
+    document.getElementById('fill').onclick = () => {
+      const appendText = document.getElementById('appendText').value;
+      const breakFrame = breakCheckbox.checked;
+      const group = groupCheckbox.checked;
+      parent.postMessage({ pluginMessage: { type: 'fill-frame', appendText, breakFrame, group } }, '*');
+    };
+  </script>
+</body>
+</html>
