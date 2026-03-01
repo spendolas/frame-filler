@@ -13,7 +13,7 @@ A Figma plugin that creates a rectangle with all the visual properties of a sele
 
 1. Select a frame
 2. Optionally type a suffix to append to the rectangle's name
-3. Optionally check **Break original frame** (converts the frame to a group or ungroups it)
+3. Optionally check **Break original frame** (converts the frame to a group or breaks it)
 4. Click **Fill frame**
 
 The plugin creates a rectangle at the bottom of the frame's layer stack with all its visual properties, then resets the frame's styling to defaults.
